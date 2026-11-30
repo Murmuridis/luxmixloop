@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jane Mur Knitwear</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -43,8 +44,9 @@ p{margin:0}
 a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
 .hero{padding-bottom:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
-.name{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);white-space:nowrap;font-size:clamp(52px,9vw,124px)}
-.name .logo{flex:none;width:clamp(70px,9vw,124px);height:auto;transform:translateY(-.06em) rotate(12deg);filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.name{margin:0;line-height:0}
+.name img{display:block;width:clamp(280px,44vw,600px);height:auto;margin-left:-1.2%}
+.mark img{display:block;width:132px;height:auto}
 .kicker{color:var(--pink);font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;margin-bottom:6px}
 .lead{font-size:18px;color:var(--soft);max-width:30em}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
@@ -124,7 +126,7 @@ footer a{color:var(--ink)}
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="mark" href="#top">Jane Mur</a>
+    <a class="mark" href="#top" aria-label="Jane Mur, home"><img src="img/logo.svg" alt="Jane Mur" width="480" height="140"></a>
     <a class="l" href="#collection" data-i="nCol">Collection</a>
     <a class="l" href="#about" data-i="nAbout">About</a>
     <a class="l" href="#buy" data-i="nBuy">How to buy</a>
@@ -141,7 +143,7 @@ footer a{color:var(--ink)}
   <section class="band hero">
     <div class="wrap">
       <div>
-        <h1 class="name"><span>Jane</span><img class="logo" src="img/logo-tag.svg" alt="Handmade with love" width="372" height="372"><span>Mur</span></h1>
+        <h1 class="name"><img src="img/logo.svg" alt="Jane Mur" width="480" height="140"></h1>
       </div>
       <div>
         <p class="lead" data-i="lead">Scarves, hats and small things knitted by hand from mohair, alpaca and soft wool. Made one at a time in the Netherlands.</p>
