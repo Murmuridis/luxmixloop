@@ -51,12 +51,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offse
 .lead{font-size:18px;color:var(--soft);max-width:30em}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
 .meta{color:var(--soft);font-size:15px}
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:clamp(36px,5vw,64px)}
-.strip{max-width:1240px;margin-inline:auto}
+.carousel{position:relative;max-width:1240px;margin:clamp(36px,5vw,64px) auto 0}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 30px)/6);gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
 .strip a{display:block;overflow:hidden;aspect-ratio:3/4;background:var(--surf)}
 .strip img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
 .strip a:hover img{transform:scale(1.04)}
-@media (prefers-reduced-motion:no-preference){.strip a{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.strip a:nth-child(2){animation-delay:.08s}.strip a:nth-child(3){animation-delay:.16s}.strip a:nth-child(4){animation-delay:.24s}.strip a:nth-child(5){animation-delay:.32s}.strip a:nth-child(6){animation-delay:.4s}}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(242,233,225,.35);background:rgba(27,22,19,.72);color:var(--ink);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px);transition:background .2s,border-color .2s;padding:0}
+.arr:hover{background:rgba(27,22,19,.92);border-color:var(--pink)}
+.arr svg{width:20px;height:20px}
+.arr.prev{left:12px}
+.arr.next{right:12px}
+@media (prefers-reduced-motion:no-preference){.carousel{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:36px}
 .sec-head p{color:var(--soft);max-width:32em;margin-top:12px}
@@ -121,7 +127,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 footer a{color:var(--ink)}
 .disc{flex-basis:100%;order:3;margin:6px 0 0;max-width:62em;font-size:14px;line-height:1.6;color:var(--soft);border-top:1px solid var(--line);padding-top:16px}
 @media(max-width:860px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.about figure{aspect-ratio:4/3}}
-@media(max-width:760px){.strip{grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;padding-left:max(5vw,16px);scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip a{scroll-snap-align:start}}
+@media(max-width:900px){.strip{grid-auto-columns:calc((100% - 18px)/4)}}
+@media(max-width:760px){.strip{grid-auto-columns:42%}.arr{width:40px;height:40px}.arr.prev{left:8px}.arr.next{right:8px}}
 @media(max-width:600px){.nav a.l{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}h3{font-size:18px}.price{font-size:19px}.info{grid-template-columns:minmax(0,1fr)}.yarns{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -151,7 +158,11 @@ footer a{color:var(--ink)}
         <p class="lead" data-i="lead">Scarves, hats and small things knitted by hand from mohair, alpaca and soft wool. Made one at a time in the Netherlands.</p>
       </div>
     </div>
-    <div class="strip" id="strip"></div>
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Knitted pieces">
+      <div class="strip" id="strip"></div>
+      <button class="arr prev" id="c-prev" type="button" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arr next" id="c-next" type="button" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </section>
 
   <section class="band" id="collection">
@@ -294,7 +305,32 @@ const fresh = [
   {img:"img/n-plum.jpg",en:"Plum fluffy scarf",nl:"Pruimkleurige pluizige sjaal",mat:"Fluffy yarn",matNl:"Pluizig garen"},
   {img:"img/n-bonnet.jpg",en:"Pink knitted bonnet",nl:"Roze gebreide capuchon",mat:"Hand-knitted, with ties",matNl:"Handgebreid, met strikbanden"}
 ];
-const stripIds = ["11016313483","10616780028","11016231155","11016338730","11016260427","8884236487"];
+const carouselItems = [
+  {id:"11016313483"},
+  {img:"img/c/c01.jpg",en:"Turquoise fluffy scarf",nl:"Turquoise pluizige sjaal"},
+  {id:"10616780028"},
+  {img:"img/c/c04.jpg",en:"Hot pink scarf",nl:"Felroze sjaal"},
+  {id:"11016231155"},
+  {img:"img/c/c13.jpg",en:"Green mini scarf",nl:"Groene minisjaal"},
+  {img:"img/c/c09.jpg",en:"Pink knitted bonnet",nl:"Roze gebreide capuchon"},
+  {id:"11016338730"},
+  {img:"img/c/c07.jpg",en:"Light blue mini scarf",nl:"Lichtblauwe minisjaal"},
+  {img:"img/c/c11.jpg",en:"Orange mini scarf",nl:"Oranje minisjaal"},
+  {id:"11016260427"},
+  {img:"img/c/c06.jpg",en:"Red mini scarf",nl:"Rode minisjaal"},
+  {img:"img/c/c03.jpg",en:"Blue melange scarf",nl:"Blauw gemêleerde sjaal"},
+  {id:"8884236487"},
+  {img:"img/c/c16.jpg",en:"Sky blue fluffy scarf",nl:"Hemelsblauwe pluizige sjaal"},
+  {img:"img/c/c10.jpg",en:"Pink knitted bonnet with ties",nl:"Roze gebreide capuchon met strikbanden"},
+  {img:"img/c/c02.jpg",en:"Aqua mini scarf",nl:"Aquablauwe minisjaal"},
+  {img:"img/c/c15.jpg",en:"Raspberry mini scarf",nl:"Framboosroze minisjaal"},
+  {img:"img/c/c08.jpg",en:"Grey fluffy beanie",nl:"Grijze pluizige muts"},
+  {img:"img/c/c12.jpg",en:"Deep red scarf",nl:"Dieprode sjaal"},
+  {img:"img/c/c05.jpg",en:"Pink mini scarf",nl:"Roze minisjaal"},
+  {img:"img/c/c17.jpg",en:"Red fluffy scarf",nl:"Rode pluizige sjaal"},
+  {img:"img/c/c14.jpg",en:"Red scarf, rolled",nl:"Rode sjaal, opgerold"},
+  {img:"img/c/c18.jpg",en:"Coral mini scarf",nl:"Koraalrode minisjaal"}
+];
 const T = {
   nl:{nCol:"Stukken",nAbout:"Over mij",nBuy:"Zo koop je",kick:"Handgemaakt breiwerk",lead:"Sjaals, mutsen en kleine dingen, met de hand gebreid van mohair, alpaca en zachte wol. Eén voor één gemaakt in Nederland.",colT:"Recente stukken",colS:"Elk stuk is uniek en in mijn vrije tijd gebreid. Kies er een voor meer foto's, maat en details op Vinted.",fAll:"Alles",fScarf:"Sjaals",fHat:"Mutsen",fMore:"Tassen &amp; sloffen",note:"Maat, prijs en beschikbaarheid van elk stuk staan op Vinted, waar ook alle verkoop en betaling verloopt.",abT:"Zacht garen, rustig gebreid",abP1:"Jane Mur is mijn breihobby. Elk stuk wordt thuis met de hand gebreid van vezels die fijn voelen op de huid: luchtig mohair, zijdezachte alpaca, pluizige nertswol en fijne kasjmiermix.",abP2:"De meeste stukken worden maar één keer gemaakt, dus de kleuren wisselen met de seizoenen. Wat verkocht is, komt meestal niet terug.",y1:"Licht, met een zachte glans",y2:"Zijdezacht en warm",y3t:"Nertswol",y3:"Pluizig, zacht als bont",y4t:"Kasjmiermix",y4:"Fijn en zacht",buyT:"Zo koop je",s1t:"Kies een stuk",s1:"Tik op een item hierboven. De advertentie opent op het luxmixloop-profiel op Vinted.",s2t:"Koop of vraag via Vinted",s2:"Betaal veilig met Vinted-kopersbescherming, of stuur een bericht over maat of kleur.",s3t:"Bij je thuisbezorgd",s3:"Je pakket vertrekt vanuit Nederland met de vervoerder die je bij het afrekenen kiest.",c1:"Mohair, zachtroze",c2:"Alpaca, oranje",c3:"Alpaca, lichtturquoise",c4:"Alpaca, koningsblauw",careT:"Je breiwerk verzorgen",careS:"Met een beetje zachte zorg blijft een handgebreid stuk jarenlang zacht. Deze stappen gelden voor sjaals en mutsen.",wT:"Wassen",w1:"Was voorzichtig met de hand in lauw water met een beetje haarshampoo. Een druppel haarconditioner houdt de vezels zacht.",w2:"Houd het was- en spoelwater op dezelfde temperatuur. Plotselinge temperatuurwisselingen kunnen wolvezels beschadigen.",w3:"Knijp het overtollige water er voorzichtig uit, zonder te draaien of uit te wringen.",dT:"Drogen",d1:"Leg het stuk plat op een schone, droge handdoek en rol de handdoek voorzichtig op om het vocht op te nemen.",d2:"Rol hem uit, leg het stuk op een nieuwe droge handdoek, breng het voorzichtig in vorm en laat het volledig aan de lucht drogen.",d3:"Niet uitrekken, ophangen of in de droger doen.",d4:"Voor pluizig garen: borstel het stuk als het helemaal droog is zachtjes met een zachte borstel, dan wordt het weer mooi pluizig.",tipT:"Tip",tip:"Bij de eerste wasbeurten kan er wat kleur uitlopen, dus was het stuk apart.",nCare:"Verzorging",ctaT:"Vind iets warms",open:"Bekijk alle stukken op Vinted",hand:"een breihobby",contact:"Vragen? Stuur me een bericht op Vinted:",disc:"Jane Mur is een kleine persoonlijke hobby, geen geregistreerd bedrijf. Elk stuk wordt in mijn vrije tijd gebreid en als particulier verkocht via Vinted, onder de voorwaarden en kopersbescherming van Vinted. Deze website laat alleen mijn werk zien; hier wordt niets verkocht.",view:"Bekijk op Vinted",size:"maat",soon:"Nog niet online",newT:"Op de naalden",newS:"Net klaar en nog niet op Vinted. Volg luxmixloop op Vinted om te zien wanneer ze verschijnen.",follow:"Volg op Vinted"},
   en:{view:"View on Vinted",size:"size",soon:"Not listed yet"}
@@ -309,10 +345,16 @@ try { const s = localStorage.getItem("jm-lang"); if (s === "nl" || s === "en") l
 function render() {
   const t = k => T[lang][k] ?? T.en[k];
   const nm = it => lang === "nl" ? it.nl : it.en;
-  document.getElementById("strip").innerHTML = stripIds.map(id => {
-    const it = byId[id];
-    return `<a href="${ITEM(id)}" target="_blank" rel="noopener"><img src="${IMG(id)}" alt="${esc(nm(it))}"></a>`;
-  }).join("");
+  const stripEl = document.getElementById("strip");
+  const keep = stripEl.scrollLeft;
+  const slide = (c, i, copy) => {
+    const it = c.id ? byId[c.id] : c;
+    const href = c.id ? ITEM(c.id) : SHOP;
+    const src = c.id ? IMG(c.id) : c.img;
+    return `<a href="${href}" target="_blank" rel="noopener"${copy ? ' tabindex="-1" aria-hidden="true"' : ""}><img src="${esc(src)}" alt="${copy ? "" : esc(nm(it))}"${i > 5 || copy ? ' loading="lazy"' : ""}></a>`;
+  };
+  stripEl.innerHTML = carouselItems.map((c, i) => slide(c, i, false)).join("") + carouselItems.map((c, i) => slide(c, i, true)).join("");
+  stripEl.scrollLeft = keep;
   document.getElementById("newgrid").innerHTML = fresh.map(it => {
     const mat = lang === "nl" ? it.matNl : it.mat;
     return `<article class="card"><a href="${SHOP}" target="_blank" rel="noopener">
@@ -349,6 +391,51 @@ document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () =
   render();
 }));
 setLang(lang);
+
+// carousel: slow continuous drift, arrows, pause on hover / touch / focus
+const strip = document.getElementById("strip");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SPEED = 24;
+let pos = strip.scrollLeft, last = 0, hover = false, focused = false, resumeAt = 0;
+const half = () => strip.scrollWidth / 2;
+const hold = ms => { resumeAt = performance.now() + ms; };
+function tick(ts) {
+  const dt = last ? Math.min(ts - last, 100) : 0;
+  last = ts;
+  if (!reduce && !hover && !focused && ts >= resumeAt && !document.hidden && half() > strip.clientWidth) {
+    pos += SPEED * dt / 1000;
+    if (pos >= half()) pos -= half();
+    strip.scrollLeft = Math.round(pos);
+  } else {
+    pos = strip.scrollLeft;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+function stepBy(dir) {
+  hold(6000);
+  const first = strip.querySelector("a");
+  const step = first ? (first.getBoundingClientRect().width + 6) * 2 : 300;
+  if (dir < 0 && strip.scrollLeft - step < 0) strip.scrollLeft += half();
+  if (dir > 0 && strip.scrollLeft + step > half()) strip.scrollLeft -= half();
+  strip.scrollTo({ left: strip.scrollLeft + dir * step, behavior: reduce ? "auto" : "smooth" });
+}
+document.getElementById("c-prev").addEventListener("click", () => stepBy(-1));
+document.getElementById("c-next").addEventListener("click", () => stepBy(1));
+const box = strip.parentElement;
+box.addEventListener("mouseenter", () => { hover = true; });
+box.addEventListener("mouseleave", () => { hover = false; });
+box.addEventListener("focusin", e => { focused = e.target.matches(":focus-visible"); });
+box.addEventListener("focusout", () => { focused = false; });
+box.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") { e.preventDefault(); stepBy(-1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); stepBy(1); }
+});
+strip.addEventListener("touchstart", () => hold(6000), { passive: true });
+strip.addEventListener("wheel", () => hold(4000), { passive: true });
+strip.addEventListener("scroll", () => {
+  if (strip.scrollLeft > half() + 20) strip.scrollLeft -= half();
+}, { passive: true });
 }
 </script>
 </body>
