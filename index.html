@@ -316,7 +316,7 @@ function render() {
     const mat = lang === "nl" ? it.matNl : it.mat;
     return `<article class="card"><a href="${SHOP}" target="_blank" rel="noopener">
       <div class="ph"><img src="${esc(it.img)}" alt="${esc(nm(it))}" loading="lazy"></div>
-      <div class="info"><h3>${esc(nm(it))}</h3><span class="soon">${esc(t("soon"))}</span>
+      <div class="info"><h3>${esc(nm(it))}</h3>
       <span class="sub">${esc(mat)}</span></div></a></article>`;
   }).join("");
   const list = items.filter(it => filter === "all" || it.cat === filter);
