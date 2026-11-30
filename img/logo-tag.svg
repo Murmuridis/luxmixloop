@@ -10,7 +10,7 @@
 <mask id="hole"><rect width="400" height="456" fill="#fff"/><circle cx="200" cy="120" r="8" fill="#000"/></mask>
 </defs>
 
-
+<g filter="url(#shadow)"><circle cx="200" cy="266" r="172" fill="url(#paper)"/></g>
 
 <circle cx="66.9" cy="222.7" r="37.5" fill="#f4b9c6" opacity=".35" filter="url(#soft)"/>
 <circle cx="78.8" cy="336.0" r="30.0" fill="#f4b9c6" opacity=".35" filter="url(#soft)"/>
@@ -263,7 +263,7 @@
 <circle cx="234.6" cy="403.3" r="1.4" fill="#e98fa6" opacity=".55"/>
 <circle cx="48.3" cy="242.9" r="1.4" fill="#e98fa6" opacity=".55"/>
 <circle cx="259.5" cy="140.1" r="2.4" fill="#e98fa6" opacity=".55"/>
-<text x="200" y="274" text-anchor="middle" font-family="DS7, 'Dancing Script', cursive" font-weight="700" font-size="66" fill="#f2e9e1">Handmade</text>
+<text x="200" y="274" text-anchor="middle" font-family="DS7, 'Dancing Script', cursive" font-weight="700" font-size="66" fill="#2c2228">Handmade</text>
 <path d="M0 6 C-10 -2 -9 -12 -2 -12 C0 -12 0 -10 0 -9 C0 -10 0 -12 2 -12 C9 -12 10 -2 0 6Z" fill="#e2344a" transform="translate(158 316) scale(1.25)"/>
-<text x="232" y="326" text-anchor="middle" font-family="DS6, 'Dancing Script', cursive" font-weight="600" font-size="34" fill="#f2e9e1">with love</text>
+<text x="232" y="326" text-anchor="middle" font-family="DS6, 'Dancing Script', cursive" font-weight="600" font-size="34" fill="#2c2228">with love</text>
 </svg>
