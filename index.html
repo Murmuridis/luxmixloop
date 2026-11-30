@@ -43,6 +43,8 @@ p{margin:0}
 a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
 .hero{padding-bottom:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.name{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);white-space:nowrap;font-size:clamp(52px,9vw,124px)}
+.name .logo{flex:none;width:clamp(68px,9vw,124px);height:auto;transform:translateY(.04em)}
 .kicker{color:var(--pink);font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;margin-bottom:6px}
 .lead{font-size:18px;color:var(--soft);max-width:30em}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
@@ -139,8 +141,7 @@ footer a{color:var(--ink)}
   <section class="band hero">
     <div class="wrap">
       <div>
-        <p class="kicker" data-i="kick">Handmade knitwear</p>
-        <h1>Jane Mur</h1>
+        <h1 class="name"><span>Jane</span><img class="logo" src="img/logo-wreath.svg" alt="Handmade with love" width="372" height="372"><span>Mur</span></h1>
       </div>
       <div>
         <p class="lead" data-i="lead">Scarves, hats and small things knitted by hand from mohair, alpaca and soft wool. Made one at a time in the Netherlands.</p>
