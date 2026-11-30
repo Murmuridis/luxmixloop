@@ -74,14 +74,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offse
 .card a{text-decoration:none;display:block}
 .feat{grid-column:span 2}
 .feat .ph{aspect-ratio:1}
-@media(min-width:901px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.feat{grid-row:span 2}.feat a{display:flex;flex-direction:column;height:100%}.feat .ph{flex:1;aspect-ratio:auto}.feat h3{font-size:28px}.feat .price{font-size:28px}}
+@media(min-width:901px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.feat{grid-row:span 2}.feat a{display:flex;flex-direction:column;height:100%}.feat .ph{flex:1;aspect-ratio:auto}.feat h3{font-size:28px}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ph{aspect-ratio:3/4;overflow:hidden;background:var(--surf);border-radius:2px}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
 .card a:hover .ph img{transform:scale(1.04)}
 .info{padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
 .info h3{grid-column:1/-1}
-.price{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;white-space:nowrap;color:var(--pink)}
 .sub{color:var(--soft);font-size:14px;grid-column:1/-1}
 .go{grid-column:1/-1;font-size:14px;color:var(--ink);margin-top:6px;opacity:.7;transition:opacity .2s}
 .card a:hover .go{opacity:1;text-decoration:underline;text-underline-offset:4px}
@@ -110,7 +109,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offse
 .step .n{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1;color:var(--pink);display:block;margin-bottom:12px}
 .step h3{margin-bottom:8px}
 .step p{color:var(--soft)}
-.care{background:var(--surf)}
+.care{background:var(--bg)}
 .care .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 72px;align-items:start}
 .care-head p{color:var(--soft);margin-top:16px;font-size:17px;max-width:28em}
 .care-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
@@ -130,7 +129,7 @@ footer a{color:var(--ink)}
 @media(max-width:860px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.about figure{aspect-ratio:4/3}}
 @media(max-width:900px){.strip{grid-auto-columns:calc((100% - 18px)/4)}}
 @media(max-width:760px){.strip{grid-auto-columns:42%}.arr{width:40px;height:40px}.arr.prev{left:8px}.arr.next{right:8px}}
-@media(max-width:600px){.nav a.l{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}h3{font-size:18px}.price{font-size:19px}.info{grid-template-columns:minmax(0,1fr)}.yarns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav a.l{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}h3{font-size:18px}.info{grid-template-columns:minmax(0,1fr)}.yarns{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -139,7 +138,6 @@ footer a{color:var(--ink)}
     <a class="mark" href="#top" aria-label="Jane Mur, home"><img src="img/logo.svg" alt="Jane Mur" width="480" height="140"></a>
     <a class="l" href="#collection" data-i="nCol">Pieces</a>
     <a class="l" href="#about" data-i="nAbout">About</a>
-    <a class="l" href="#buy" data-i="nBuy">How to buy</a>
     <a class="l" href="#care" data-i="nCare">Care</a>
     <div class="lang" role="group" aria-label="Language">
       <button id="lang-en" type="button" aria-pressed="true">EN</button>
@@ -180,7 +178,7 @@ footer a{color:var(--ink)}
       <div class="sec-head">
         <div>
           <h2 data-i="colT">Recent pieces</h2>
-          <p data-i="colS">Every piece is a one-off, knitted in my spare time. Choose one to see more photos, size and details on Vinted.</p>
+          <p data-i="colS">Every piece is a one-off, knitted in my spare time. Tap one to see more photos of it on Vinted.</p>
         </div>
         <div class="chips" role="group" aria-label="Filter">
           <button class="chip" id="f-all" data-f="all" type="button" aria-pressed="true" data-i="fAll">All</button>
@@ -190,7 +188,6 @@ footer a{color:var(--ink)}
         </div>
       </div>
       <div class="grid" id="grid"></div>
-      <p class="note" data-i="note">Size, price and availability for each piece are on Vinted, where all sales and payments are handled.</p>
     </div>
   </section>
 
@@ -214,7 +211,7 @@ footer a{color:var(--ink)}
       <div>
         <h2 data-i="abT">Soft yarn, knitted slowly</h2>
         <p data-i="abP1">Jane Mur is my knitting hobby. Each piece is knitted at home, by hand, from fibres chosen for how they feel against the skin: airy mohair, silky alpaca, fluffy mink wool and fine cashmere blends.</p>
-        <p data-i="abP2">Most pieces are made just once, so colours change with the seasons. When something sells, it is usually gone for good.</p>
+        <p data-i="abP2">Most pieces are made just once, so colours change with the seasons.</p>
         <ul class="yarns">
           <li><b>Mohair</b><span data-i="y1">Light, with a soft halo</span></li>
           <li><b>Alpaca</b><span data-i="y2">Silky and warm</span></li>
@@ -225,21 +222,11 @@ footer a{color:var(--ink)}
     </div>
   </section>
 
-  <section class="band" id="buy">
-    <div class="wrap">
-      <h2 data-i="buyT">How to buy</h2>
-      <div class="steps">
-        <div class="step"><span class="n">1</span><h3 data-i="s1t">Choose a piece</h3><p data-i="s1">Tap any item above. It opens the listing on the luxmixloop profile on Vinted.</p></div>
-        <div class="step"><span class="n">2</span><h3 data-i="s2t">Buy or ask on Vinted</h3><p data-i="s2">Pay safely with Vinted buyer protection, or send a message about size or colour.</p></div>
-        <div class="step"><span class="n">3</span><h3 data-i="s3t">Delivered to you</h3><p data-i="s3">Your parcel leaves from the Netherlands with the carrier you choose at checkout.</p></div>
-      </div>
-    </div>
-  </section>
 
   <section class="band care" id="care">
     <div class="wrap">
       <div class="care-head">
-        <h2 data-i="careT">Caring for your knitwear</h2>
+        <h2 data-i="careT">Caring for hand knits</h2>
         <p data-i="careS">With a little gentle care, a hand-knitted piece stays soft for years. These steps work for scarves and hats alike.</p>
       </div>
       <div class="care-cols">
@@ -267,8 +254,8 @@ footer a{color:var(--ink)}
 
   <section class="band close">
     <div class="wrap">
-      <h2 data-i="ctaT">Find something warm</h2>
-      <a class="btn vinted" href="#" target="_blank" rel="noopener"><span data-i="open">See all pieces on Vinted</span> →</a>
+      <h2 data-i="ctaT">More of my knitting</h2>
+      <a class="btn vinted" href="#" target="_blank" rel="noopener"><span data-i="open">See my work on Vinted</span> →</a>
     </div>
   </section>
 </main>
@@ -276,7 +263,7 @@ footer a{color:var(--ink)}
 <footer class="band">
   <div class="wrap">
     <span>© 2026 Jane Mur · <span data-i="hand">a knitting hobby</span></span>
-    <p class="disc" data-i="disc">Jane Mur is a small personal hobby, not a registered business. Each piece is knitted in my spare time and sold as a private individual via Vinted, under Vinted's terms and buyer protection. This website only shows my work; nothing is sold here.</p>
+    <p class="disc" data-i="disc">Jane Mur is a personal knitting hobby, not a registered business. This website only shows my work; nothing is sold here.</p>
     <span><span data-i="contact">Questions? Send me a message on Vinted:</span> <a class="vinted" href="#" target="_blank" rel="noopener">luxmixloop</a></span>
   </div>
 </footer>
@@ -287,19 +274,19 @@ const SHOP = "https://www.vinted.nl/member/193043028";
 const ITEM = id => "https://www.vinted.nl/items/" + id;
 const IMG = id => byId[id]?.img || "img/jm-" + id + ".webp";
 const items = [
-  {id:"11016313483",cat:"scarf",en:"Soft pink mohair scarf",nl:"Zachtroze mohair sjaal",mat:"Mohair",price:"14.90",img:"img/p-pink-bow.jpg"},
-  {id:"10616780028",cat:"hat",en:"Striped mink wool beanie",nl:"Gestreepte muts van nertswol",mat:"Mink wool",matNl:"Nertswol",size:"S",price:"10.90"},
-  {id:"11016231155",cat:"scarf",en:"Royal blue alpaca mini scarf",nl:"Koningsblauwe alpaca minisjaal",mat:"Alpaca",price:"14.90",img:"img/p-blue.jpg"},
-  {id:"10762899670",cat:"hat",en:"Lavender fluffy hat",nl:"Lavendel pluizige muts",mat:"Super soft knit",matNl:"Superzacht breiwerk",size:"XS",price:"19.50"},
-  {id:"11016338730",cat:"scarf",en:"Orange alpaca mini scarf",nl:"Oranje alpaca minisjaal",mat:"Alpaca",price:"17.90",img:"img/p-orange.jpg"},
-  {id:"11016260427",cat:"scarf",en:"Light turquoise alpaca mini scarf",nl:"Lichtturquoise alpaca minisjaal",mat:"Alpaca",price:"14.90",img:"img/p-turquoise.jpg"},
-  {id:"11016283620",cat:"scarf",en:"Soft pink mohair mini scarf",nl:"Zachtroze mohair minisjaal",mat:"Mohair",price:"14.90",img:"img/p-pink-mini.jpg"},
-  {id:"8884236487",cat:"scarf",en:"Pastel melange little scarf",nl:"Pastel gemêleerd sjaaltje",mat:"Hand-knitted",matNl:"Handgebreid",price:"3.00"},
-  {id:"8523966252",cat:"more",en:"Small knitted bag",nl:"Klein gebreid tasje",mat:"Hand-knitted, navy",matNl:"Handgebreid, marineblauw",price:"23.00"},
-  {id:"10610318238",cat:"scarf",en:"Light brown knitted scarf",nl:"Lichtbruine gebreide sjaal",mat:"Wool blend",matNl:"Wolmix",price:"7.90"},
-  {id:"8363371921",cat:"scarf",en:"Petite knit Sophie scarf",nl:"Kleine gebreide Sophie-sjaal",mat:"Cashmere",matNl:"Kasjmier",price:"5.00"},
-  {id:"11016424072",cat:"scarf",en:"Cream mini scarf",nl:"Crèmekleurige minisjaal",mat:"Hand-knitted",matNl:"Handgebreid",price:"5.00"},
-  {id:"8466705856",cat:"more",en:"Knitted home slippers",nl:"Gebreide huissloffen",mat:"Hand-knitted, teal",matNl:"Handgebreid, petrol",size:"34–36",price:"5.99"}
+  {id:"11016313483",cat:"scarf",en:"Soft pink mohair scarf",nl:"Zachtroze mohair sjaal",mat:"Mohair",img:"img/p-pink-bow.jpg"},
+  {id:"10616780028",cat:"hat",en:"Striped mink wool beanie",nl:"Gestreepte muts van nertswol",mat:"Mink wool",matNl:"Nertswol",size:"S"},
+  {id:"11016231155",cat:"scarf",en:"Royal blue alpaca mini scarf",nl:"Koningsblauwe alpaca minisjaal",mat:"Alpaca",img:"img/p-blue.jpg"},
+  {id:"10762899670",cat:"hat",en:"Lavender fluffy hat",nl:"Lavendel pluizige muts",mat:"Super soft knit",matNl:"Superzacht breiwerk",size:"XS"},
+  {id:"11016338730",cat:"scarf",en:"Orange alpaca mini scarf",nl:"Oranje alpaca minisjaal",mat:"Alpaca",img:"img/p-orange.jpg"},
+  {id:"11016260427",cat:"scarf",en:"Light turquoise alpaca mini scarf",nl:"Lichtturquoise alpaca minisjaal",mat:"Alpaca",img:"img/p-turquoise.jpg"},
+  {id:"11016283620",cat:"scarf",en:"Soft pink mohair mini scarf",nl:"Zachtroze mohair minisjaal",mat:"Mohair",img:"img/p-pink-mini.jpg"},
+  {id:"8884236487",cat:"scarf",en:"Pastel melange little scarf",nl:"Pastel gemêleerd sjaaltje",mat:"Hand-knitted",matNl:"Handgebreid"},
+  {id:"8523966252",cat:"more",en:"Small knitted bag",nl:"Klein gebreid tasje",mat:"Hand-knitted, navy",matNl:"Handgebreid, marineblauw"},
+  {id:"10610318238",cat:"scarf",en:"Light brown knitted scarf",nl:"Lichtbruine gebreide sjaal",mat:"Wool blend",matNl:"Wolmix"},
+  {id:"8363371921",cat:"scarf",en:"Petite knit Sophie scarf",nl:"Kleine gebreide Sophie-sjaal",mat:"Cashmere",matNl:"Kasjmier"},
+  {id:"11016424072",cat:"scarf",en:"Cream mini scarf",nl:"Crèmekleurige minisjaal",mat:"Hand-knitted",matNl:"Handgebreid"},
+  {id:"8466705856",cat:"more",en:"Knitted home slippers",nl:"Gebreide huissloffen",mat:"Hand-knitted, teal",matNl:"Handgebreid, petrol",size:"34–36"}
 ];
 const fresh = [
   {img:"img/n-blue.jpg",en:"Sky blue mini scarf",nl:"Hemelsblauwe minisjaal",mat:"Fluffy yarn",matNl:"Pluizig garen"},
@@ -336,7 +323,7 @@ const carouselItems = [
   {img:"img/c/c18.jpg",en:"Coral mini scarf",nl:"Koraalrode minisjaal"}
 ];
 const T = {
-  nl:{nCol:"Stukken",nAbout:"Over mij",nBuy:"Zo koop je",kick:"Handgemaakt breiwerk",lead:"Sjaals, mutsen en kleine dingen, met de hand gebreid van mohair, alpaca en zachte wol. Eén voor één gemaakt in Nederland.",colT:"Recente stukken",colS:"Elk stuk is uniek en in mijn vrije tijd gebreid. Kies er een voor meer foto's, maat en details op Vinted.",fAll:"Alles",fScarf:"Sjaals",fHat:"Mutsen",fMore:"Tassen &amp; sloffen",note:"Maat, prijs en beschikbaarheid van elk stuk staan op Vinted, waar ook alle verkoop en betaling verloopt.",abT:"Zacht garen, rustig gebreid",abP1:"Jane Mur is mijn breihobby. Elk stuk wordt thuis met de hand gebreid van vezels die fijn voelen op de huid: luchtig mohair, zijdezachte alpaca, pluizige nertswol en fijne kasjmiermix.",abP2:"De meeste stukken worden maar één keer gemaakt, dus de kleuren wisselen met de seizoenen. Wat verkocht is, komt meestal niet terug.",y1:"Licht, met een zachte glans",y2:"Zijdezacht en warm",y3t:"Nertswol",y3:"Pluizig, zacht als bont",y4t:"Kasjmiermix",y4:"Fijn en zacht",buyT:"Zo koop je",s1t:"Kies een stuk",s1:"Tik op een item hierboven. De advertentie opent op het luxmixloop-profiel op Vinted.",s2t:"Koop of vraag via Vinted",s2:"Betaal veilig met Vinted-kopersbescherming, of stuur een bericht over maat of kleur.",s3t:"Bij je thuisbezorgd",s3:"Je pakket vertrekt vanuit Nederland met de vervoerder die je bij het afrekenen kiest.",c1:"Mohair, zachtroze",c2:"Alpaca, oranje",c3:"Alpaca, lichtturquoise",c4:"Alpaca, koningsblauw",careT:"Je breiwerk verzorgen",careS:"Met een beetje zachte zorg blijft een handgebreid stuk jarenlang zacht. Deze stappen gelden voor sjaals en mutsen.",wT:"Wassen",w1:"Was voorzichtig met de hand in lauw water met een beetje haarshampoo. Een druppel haarconditioner houdt de vezels zacht.",w2:"Houd het was- en spoelwater op dezelfde temperatuur. Plotselinge temperatuurwisselingen kunnen wolvezels beschadigen.",w3:"Knijp het overtollige water er voorzichtig uit, zonder te draaien of uit te wringen.",dT:"Drogen",d1:"Leg het stuk plat op een schone, droge handdoek en rol de handdoek voorzichtig op om het vocht op te nemen.",d2:"Rol hem uit, leg het stuk op een nieuwe droge handdoek, breng het voorzichtig in vorm en laat het volledig aan de lucht drogen.",d3:"Niet uitrekken, ophangen of in de droger doen.",d4:"Voor pluizig garen: borstel het stuk als het helemaal droog is zachtjes met een zachte borstel, dan wordt het weer mooi pluizig.",tipT:"Tip",tip:"Bij de eerste wasbeurten kan er wat kleur uitlopen, dus was het stuk apart.",nCare:"Verzorging",ctaT:"Vind iets warms",open:"Bekijk alle stukken op Vinted",hand:"een breihobby",contact:"Vragen? Stuur me een bericht op Vinted:",disc:"Jane Mur is een kleine persoonlijke hobby, geen geregistreerd bedrijf. Elk stuk wordt in mijn vrije tijd gebreid en als particulier verkocht via Vinted, onder de voorwaarden en kopersbescherming van Vinted. Deze website laat alleen mijn werk zien; hier wordt niets verkocht.",view:"Bekijk op Vinted",size:"maat",soon:"Nog niet online",newT:"Op de naalden",newS:"Net klaar en nog niet op Vinted. Volg luxmixloop op Vinted om te zien wanneer ze verschijnen.",follow:"Volg op Vinted"},
+  nl:{nCol:"Stukken",nAbout:"Over mij",kick:"Handgemaakt breiwerk",lead:"Sjaals, mutsen en kleine dingen, met de hand gebreid van mohair, alpaca en zachte wol. Eén voor één gemaakt in Nederland.",colT:"Recente stukken",colS:"Elk stuk is uniek en in mijn vrije tijd gebreid. Tik op een stuk om er meer foto's van te zien op Vinted.",fAll:"Alles",fScarf:"Sjaals",fHat:"Mutsen",fMore:"Tassen &amp; sloffen",abT:"Zacht garen, rustig gebreid",abP1:"Jane Mur is mijn breihobby. Elk stuk wordt thuis met de hand gebreid van vezels die fijn voelen op de huid: luchtig mohair, zijdezachte alpaca, pluizige nertswol en fijne kasjmiermix.",abP2:"De meeste stukken worden maar één keer gemaakt, dus de kleuren wisselen met de seizoenen.",y1:"Licht, met een zachte glans",y2:"Zijdezacht en warm",y3t:"Nertswol",y3:"Pluizig, zacht als bont",y4t:"Kasjmiermix",y4:"Fijn en zacht",c1:"Mohair, zachtroze",c2:"Alpaca, oranje",c3:"Alpaca, lichtturquoise",c4:"Alpaca, koningsblauw",careT:"Handgebreide stukken verzorgen",careS:"Met een beetje zachte zorg blijft een handgebreid stuk jarenlang zacht. Deze stappen gelden voor sjaals en mutsen.",wT:"Wassen",w1:"Was voorzichtig met de hand in lauw water met een beetje haarshampoo. Een druppel haarconditioner houdt de vezels zacht.",w2:"Houd het was- en spoelwater op dezelfde temperatuur. Plotselinge temperatuurwisselingen kunnen wolvezels beschadigen.",w3:"Knijp het overtollige water er voorzichtig uit, zonder te draaien of uit te wringen.",dT:"Drogen",d1:"Leg het stuk plat op een schone, droge handdoek en rol de handdoek voorzichtig op om het vocht op te nemen.",d2:"Rol hem uit, leg het stuk op een nieuwe droge handdoek, breng het voorzichtig in vorm en laat het volledig aan de lucht drogen.",d3:"Niet uitrekken, ophangen of in de droger doen.",d4:"Voor pluizig garen: borstel het stuk als het helemaal droog is zachtjes met een zachte borstel, dan wordt het weer mooi pluizig.",tipT:"Tip",tip:"Bij de eerste wasbeurten kan er wat kleur uitlopen, dus was het stuk apart.",nCare:"Verzorging",ctaT:"Meer van mijn breiwerk",open:"Bekijk mijn werk op Vinted",hand:"een breihobby",contact:"Vragen? Stuur me een bericht op Vinted:",disc:"Jane Mur is een persoonlijke breihobby, geen geregistreerd bedrijf. Deze website laat alleen mijn werk zien; hier wordt niets verkocht.",view:"Bekijk op Vinted",size:"maat",soon:"Nog niet online",newT:"Op de naalden",newS:"Net klaar en nog niet op Vinted. Volg luxmixloop op Vinted om te zien wanneer ze verschijnen.",follow:"Volg op Vinted"},
   en:{view:"View on Vinted",size:"size",soon:"Not listed yet"}
 };
 document.querySelectorAll("[data-i]").forEach(el => { T.en[el.dataset.i] ??= el.innerHTML; });
