@@ -98,6 +98,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offse
 .step .n{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1;color:var(--pink);display:block;margin-bottom:12px}
 .step h3{margin-bottom:8px}
 .step p{color:var(--soft)}
+.care{background:var(--surf)}
+.care .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 72px;align-items:start}
+.care-head p{color:var(--soft);margin-top:16px;font-size:17px;max-width:28em}
+.care-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.care-list{list-style:none;padding:0;margin:14px 0 0;counter-reset:c}
+.care-list li{border-top:1px solid var(--line);padding:12px 0 12px 34px;position:relative;color:var(--soft)}
+.care-list li::before{counter-increment:c;content:counter(c);position:absolute;left:0;top:6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1.2;color:var(--pink)}
+.tip{grid-column:2;border:1px solid color-mix(in srgb,var(--pink) 45%,transparent);border-radius:14px;padding:16px 20px;color:var(--soft)}
+.tip b{color:var(--pink);font-weight:500;margin-right:6px}
+@media(max-width:860px){.care .wrap{grid-template-columns:minmax(0,1fr)}.tip{grid-column:1}}
+@media(max-width:600px){.care-cols{grid-template-columns:minmax(0,1fr)}}
 .close{text-align:left;border-top:1px solid var(--line)}
 .close .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:28px}
@@ -115,6 +126,7 @@ footer a{color:var(--ink)}
     <a class="l" href="#collection" data-i="nCol">Collection</a>
     <a class="l" href="#about" data-i="nAbout">About</a>
     <a class="l" href="#buy" data-i="nBuy">How to buy</a>
+    <a class="l" href="#care" data-i="nCare">Care</a>
     <div class="lang" role="group" aria-label="Language">
       <button id="lang-en" type="button" aria-pressed="true">EN</button>
       <button id="lang-nl" type="button" aria-pressed="false">NL</button>
@@ -208,6 +220,35 @@ footer a{color:var(--ink)}
     </div>
   </section>
 
+  <section class="band care" id="care">
+    <div class="wrap">
+      <div class="care-head">
+        <h2 data-i="careT">Caring for your knitwear</h2>
+        <p data-i="careS">With a little gentle care, a hand-knitted piece stays soft for years. These steps work for scarves and hats alike.</p>
+      </div>
+      <div class="care-cols">
+        <div>
+          <h3 data-i="wT">Washing</h3>
+          <ul class="care-list">
+            <li data-i="w1">Hand wash gently in lukewarm water with a little hair shampoo. A drop of hair conditioner keeps the fibres soft.</li>
+            <li data-i="w2">Keep the washing and rinsing water at the same temperature. Sudden changes can damage wool fibres.</li>
+            <li data-i="w3">Gently squeeze out the excess water, without twisting or wringing.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i="dT">Drying</h3>
+          <ul class="care-list">
+            <li data-i="d1">Lay the piece flat on a clean, dry towel and gently roll the towel up to absorb the moisture.</li>
+            <li data-i="d2">Unroll it, move it to a fresh dry towel, gently reshape it and let it air-dry completely.</li>
+            <li data-i="d3">Avoid stretching, hanging or tumble-drying.</li>
+            <li data-i="d4">For fluffy yarn: once completely dry, brush gently with a soft brush to bring back its fluffy texture.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tip"><b data-i="tipT">A little tip</b> <span data-i="tip">Some colour may come out in the first few washes, so wash the piece separately.</span></p>
+    </div>
+  </section>
+
   <section class="band close">
     <div class="wrap">
       <h2 data-i="ctaT">Find something warm</h2>
@@ -253,7 +294,7 @@ const fresh = [
 ];
 const stripIds = ["11016313483","10616780028","11016231155","11016338730","11016260427","8884236487"];
 const T = {
-  nl:{nCol:"Collectie",nAbout:"Over ons",nBuy:"Zo koop je",kick:"Handgemaakt breiwerk",lead:"Sjaals, mutsen en kleine dingen, met de hand gebreid van mohair, alpaca en zachte wol. Eén voor één gemaakt in Nederland.",shop:"Shop op Vinted",rev:"69 reviews · luxmixloop",colT:"De collectie",colS:"Elk stuk is uniek. Kies er een voor meer foto's, maat en details op Vinted.",fAll:"Alles",fScarf:"Sjaals",fHat:"Mutsen",fMore:"Tassen &amp; sloffen",note:"Prijzen zoals vermeld op Vinted op 30 november 2026. Vinted rekent bij het afrekenen een vergoeding voor kopersbescherming.",abT:"Zacht garen, rustig gebreid",abP1:"Jane Mur is een klein thuisatelier. Elk stuk wordt gebreid van vezels die fijn voelen op de huid: luchtig mohair, zijdezachte alpaca, pluizige nertswol en fijne kasjmiermix.",abP2:"De stukken worden in kleine series of maar één keer gemaakt, dus de kleuren wisselen met de seizoenen. Wat verkocht is, komt meestal niet terug.",y1:"Licht, met een zachte glans",y2:"Zijdezacht en warm",y3t:"Nertswol",y3:"Pluizig, zacht als bont",y4t:"Kasjmiermix",y4:"Fijn en zacht",buyT:"Zo koop je",s1t:"Kies een stuk",s1:"Tik op een item hierboven. De advertentie opent in de luxmixloop-shop op Vinted.",s2t:"Koop of vraag via Vinted",s2:"Betaal veilig met Vinted-kopersbescherming, of stuur een bericht over maat of kleur.",s3t:"Bij je thuisbezorgd",s3:"Je pakket vertrekt vanuit Nederland met de vervoerder die je bij het afrekenen kiest.",c1:"Mohair, zachtroze",c2:"Alpaca, oranje",c3:"Alpaca, lichtturquoise",c4:"Alpaca, koningsblauw",ctaT:"Vind iets warms",open:"Open de shop op Vinted",hand:"handgebreide mode",contact:"Vragen? Stuur ons een bericht op Vinted:",view:"Bekijk op Vinted",size:"maat",soon:"Binnenkort",newT:"Binnenkort",newS:"Net van de naalden en nog niet te koop. Volg luxmixloop op Vinted om ze als eerste te zien.",follow:"Volg op Vinted"},
+  nl:{nCol:"Collectie",nAbout:"Over ons",nBuy:"Zo koop je",kick:"Handgemaakt breiwerk",lead:"Sjaals, mutsen en kleine dingen, met de hand gebreid van mohair, alpaca en zachte wol. Eén voor één gemaakt in Nederland.",shop:"Shop op Vinted",rev:"69 reviews · luxmixloop",colT:"De collectie",colS:"Elk stuk is uniek. Kies er een voor meer foto's, maat en details op Vinted.",fAll:"Alles",fScarf:"Sjaals",fHat:"Mutsen",fMore:"Tassen &amp; sloffen",note:"Prijzen zoals vermeld op Vinted op 30 november 2026. Vinted rekent bij het afrekenen een vergoeding voor kopersbescherming.",abT:"Zacht garen, rustig gebreid",abP1:"Jane Mur is een klein thuisatelier. Elk stuk wordt gebreid van vezels die fijn voelen op de huid: luchtig mohair, zijdezachte alpaca, pluizige nertswol en fijne kasjmiermix.",abP2:"De stukken worden in kleine series of maar één keer gemaakt, dus de kleuren wisselen met de seizoenen. Wat verkocht is, komt meestal niet terug.",y1:"Licht, met een zachte glans",y2:"Zijdezacht en warm",y3t:"Nertswol",y3:"Pluizig, zacht als bont",y4t:"Kasjmiermix",y4:"Fijn en zacht",buyT:"Zo koop je",s1t:"Kies een stuk",s1:"Tik op een item hierboven. De advertentie opent in de luxmixloop-shop op Vinted.",s2t:"Koop of vraag via Vinted",s2:"Betaal veilig met Vinted-kopersbescherming, of stuur een bericht over maat of kleur.",s3t:"Bij je thuisbezorgd",s3:"Je pakket vertrekt vanuit Nederland met de vervoerder die je bij het afrekenen kiest.",c1:"Mohair, zachtroze",c2:"Alpaca, oranje",c3:"Alpaca, lichtturquoise",c4:"Alpaca, koningsblauw",careT:"Je breiwerk verzorgen",careS:"Met een beetje zachte zorg blijft een handgebreid stuk jarenlang zacht. Deze stappen gelden voor sjaals en mutsen.",wT:"Wassen",w1:"Was voorzichtig met de hand in lauw water met een beetje haarshampoo. Een druppel haarconditioner houdt de vezels zacht.",w2:"Houd het was- en spoelwater op dezelfde temperatuur. Plotselinge temperatuurwisselingen kunnen wolvezels beschadigen.",w3:"Knijp het overtollige water er voorzichtig uit, zonder te draaien of uit te wringen.",dT:"Drogen",d1:"Leg het stuk plat op een schone, droge handdoek en rol de handdoek voorzichtig op om het vocht op te nemen.",d2:"Rol hem uit, leg het stuk op een nieuwe droge handdoek, breng het voorzichtig in vorm en laat het volledig aan de lucht drogen.",d3:"Niet uitrekken, ophangen of in de droger doen.",d4:"Voor pluizig garen: borstel het stuk als het helemaal droog is zachtjes met een zachte borstel, dan wordt het weer mooi pluizig.",tipT:"Tip",tip:"Bij de eerste wasbeurten kan er wat kleur uitlopen, dus was het stuk apart.",nCare:"Verzorging",ctaT:"Vind iets warms",open:"Open de shop op Vinted",hand:"handgebreide mode",contact:"Vragen? Stuur ons een bericht op Vinted:",view:"Bekijk op Vinted",size:"maat",soon:"Binnenkort",newT:"Binnenkort",newS:"Net van de naalden en nog niet te koop. Volg luxmixloop op Vinted om ze als eerste te zien.",follow:"Volg op Vinted"},
   en:{view:"View on Vinted",size:"size",soon:"Soon"}
 };
 document.querySelectorAll("[data-i]").forEach(el => { T.en[el.dataset.i] ??= el.innerHTML; });
