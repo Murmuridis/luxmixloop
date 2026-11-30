@@ -120,6 +120,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offse
 .tip b{color:var(--pink-text);font-weight:500;margin-right:6px}
 @media(max-width:860px){.care .wrap{grid-template-columns:minmax(0,1fr)}.tip{grid-column:1}}
 @media(max-width:600px){.care-cols{grid-template-columns:minmax(0,1fr)}}
+.contact{background:var(--surf)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 72px;align-items:start}
+.contact p{color:var(--soft);margin-top:16px;font-size:17px;max-width:28em}
+.ct-list{list-style:none;margin:0;padding:0}
+.ct-list li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.ct-k{color:var(--soft);font-size:15px}
+.ct-v{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:600;text-decoration:none;color:var(--ink)}
+.ct-v:hover{color:var(--pink-text)}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 .close{text-align:left;border-top:1px solid var(--line)}
 .close .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:28px}
@@ -139,11 +148,11 @@ footer a{color:var(--ink)}
     <a class="l" href="#about" data-i="nAbout">About</a>
     <a class="l" href="#collection" data-i="nCol">Pieces</a>
     <a class="l" href="#care" data-i="nCare">Care</a>
+    <a class="l" href="#contact" data-i="nContact">Contact</a>
     <div class="lang" role="group" aria-label="Language">
       <button id="lang-en" type="button" aria-pressed="true">EN</button>
       <button id="lang-nl" type="button" aria-pressed="false">NL</button>
     </div>
-    <a class="btn ghost vinted" href="#" target="_blank" rel="noopener">Vinted</a>
   </div>
 </header>
 
@@ -252,6 +261,18 @@ footer a{color:var(--ink)}
     </div>
   </section>
 
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2 data-i="ctT">Contact</h2>
+        <p data-i="ctS">Questions about a piece, its colours or how to care for it? Send me a message, I'm happy to help.</p>
+      </div>
+      <ul class="ct-list">
+        <li><span class="ct-k">Instagram</span><a class="ct-v" href="https://www.instagram.com/janehandwerk/" target="_blank" rel="noopener">@janehandwerk</a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="band close">
     <div class="wrap">
       <h2 data-i="ctaT">More of my knitting</h2>
@@ -264,7 +285,7 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <span>© 2026 Jane Mur · <span data-i="hand">a knitting hobby</span></span>
     <p class="disc" data-i="disc">Jane Mur is a personal knitting hobby, not a registered business. This website only shows my work; nothing is sold here.</p>
-    <span><span data-i="contact">Questions? Send me a message on Vinted:</span> <a class="vinted" href="#" target="_blank" rel="noopener">luxmixloop</a></span>
+    <span>Instagram: <a href="https://www.instagram.com/janehandwerk/" target="_blank" rel="noopener">@janehandwerk</a></span>
   </div>
 </footer>
 
@@ -323,7 +344,7 @@ const carouselItems = [
   {img:"img/c/c18.jpg",en:"Coral mini scarf",nl:"Koraalrode minisjaal"}
 ];
 const T = {
-  nl:{nCol:"Stukken",nAbout:"Over mij",kick:"Handgemaakt breiwerk",lead:"Sjaals, mutsen en kleine dingen, met de hand gebreid van mohair, alpaca en zachte wol. Eén voor één gemaakt in Nederland.",colT:"Recente stukken",colS:"Elk stuk is uniek en in mijn vrije tijd gebreid. Tik op een stuk om er meer foto's van te zien op Vinted.",fAll:"Alles",fScarf:"Sjaals",fHat:"Mutsen",fMore:"Tassen &amp; sloffen",abT:"Zacht garen, rustig gebreid",abP1:"Jane Mur is mijn breihobby. Elk stuk wordt thuis met de hand gebreid van vezels die fijn voelen op de huid: luchtig mohair, zijdezachte alpaca, pluizige nertswol en fijne kasjmiermix.",abP2:"De meeste stukken worden maar één keer gemaakt, dus de kleuren wisselen met de seizoenen.",y1:"Licht, met een zachte glans",y2:"Zijdezacht en warm",y3t:"Nertswol",y3:"Pluizig, zacht als bont",y4t:"Kasjmiermix",y4:"Fijn en zacht",c1:"Mohair, zachtroze",c2:"Alpaca, oranje",c3:"Alpaca, lichtturquoise",c4:"Alpaca, koningsblauw",careT:"Handgebreide stukken verzorgen",careS:"Met een beetje zachte zorg blijft een handgebreid stuk jarenlang zacht. Deze stappen gelden voor sjaals en mutsen.",wT:"Wassen",w1:"Was voorzichtig met de hand in lauw water met een beetje haarshampoo. Een druppel haarconditioner houdt de vezels zacht.",w2:"Houd het was- en spoelwater op dezelfde temperatuur. Plotselinge temperatuurwisselingen kunnen wolvezels beschadigen.",w3:"Knijp het overtollige water er voorzichtig uit, zonder te draaien of uit te wringen.",dT:"Drogen",d1:"Leg het stuk plat op een schone, droge handdoek en rol de handdoek voorzichtig op om het vocht op te nemen.",d2:"Rol hem uit, leg het stuk op een nieuwe droge handdoek, breng het voorzichtig in vorm en laat het volledig aan de lucht drogen.",d3:"Niet uitrekken, ophangen of in de droger doen.",d4:"Voor pluizig garen: borstel het stuk als het helemaal droog is zachtjes met een zachte borstel, dan wordt het weer mooi pluizig.",tipT:"Tip",tip:"Bij de eerste wasbeurten kan er wat kleur uitlopen, dus was het stuk apart.",nCare:"Verzorging",ctaT:"Meer van mijn breiwerk",open:"Bekijk mijn werk op Vinted",hand:"een breihobby",contact:"Vragen? Stuur me een bericht op Vinted:",disc:"Jane Mur is een persoonlijke breihobby, geen geregistreerd bedrijf. Deze website laat alleen mijn werk zien; hier wordt niets verkocht.",view:"Bekijk op Vinted",size:"maat",soon:"Nog niet online",newT:"Op de naalden",newS:"Net klaar en nog niet op Vinted. Volg luxmixloop op Vinted om te zien wanneer ze verschijnen.",follow:"Volg op Vinted"},
+  nl:{nCol:"Stukken",nAbout:"Over mij",kick:"Handgemaakt breiwerk",lead:"Sjaals, mutsen en kleine dingen, met de hand gebreid van mohair, alpaca en zachte wol. Eén voor één gemaakt in Nederland.",colT:"Recente stukken",colS:"Elk stuk is uniek en in mijn vrije tijd gebreid. Tik op een stuk om er meer foto's van te zien op Vinted.",fAll:"Alles",fScarf:"Sjaals",fHat:"Mutsen",fMore:"Tassen &amp; sloffen",abT:"Zacht garen, rustig gebreid",abP1:"Jane Mur is mijn breihobby. Elk stuk wordt thuis met de hand gebreid van vezels die fijn voelen op de huid: luchtig mohair, zijdezachte alpaca, pluizige nertswol en fijne kasjmiermix.",abP2:"De meeste stukken worden maar één keer gemaakt, dus de kleuren wisselen met de seizoenen.",y1:"Licht, met een zachte glans",y2:"Zijdezacht en warm",y3t:"Nertswol",y3:"Pluizig, zacht als bont",y4t:"Kasjmiermix",y4:"Fijn en zacht",c1:"Mohair, zachtroze",c2:"Alpaca, oranje",c3:"Alpaca, lichtturquoise",c4:"Alpaca, koningsblauw",careT:"Handgebreide stukken verzorgen",careS:"Met een beetje zachte zorg blijft een handgebreid stuk jarenlang zacht. Deze stappen gelden voor sjaals en mutsen.",wT:"Wassen",w1:"Was voorzichtig met de hand in lauw water met een beetje haarshampoo. Een druppel haarconditioner houdt de vezels zacht.",w2:"Houd het was- en spoelwater op dezelfde temperatuur. Plotselinge temperatuurwisselingen kunnen wolvezels beschadigen.",w3:"Knijp het overtollige water er voorzichtig uit, zonder te draaien of uit te wringen.",dT:"Drogen",d1:"Leg het stuk plat op een schone, droge handdoek en rol de handdoek voorzichtig op om het vocht op te nemen.",d2:"Rol hem uit, leg het stuk op een nieuwe droge handdoek, breng het voorzichtig in vorm en laat het volledig aan de lucht drogen.",d3:"Niet uitrekken, ophangen of in de droger doen.",d4:"Voor pluizig garen: borstel het stuk als het helemaal droog is zachtjes met een zachte borstel, dan wordt het weer mooi pluizig.",tipT:"Tip",tip:"Bij de eerste wasbeurten kan er wat kleur uitlopen, dus was het stuk apart.",nCare:"Verzorging",nContact:"Contact",ctT:"Contact",ctS:"Vragen over een stuk, de kleuren of de verzorging? Stuur me gerust een bericht, ik help je graag.",ctaT:"Meer van mijn breiwerk",open:"Bekijk mijn werk op Vinted",hand:"een breihobby",disc:"Jane Mur is een persoonlijke breihobby, geen geregistreerd bedrijf. Deze website laat alleen mijn werk zien; hier wordt niets verkocht.",view:"Bekijk op Vinted",size:"maat",soon:"Nog niet online",newT:"Op de naalden",newS:"Net klaar en nog niet op Vinted. Volg luxmixloop op Vinted om te zien wanneer ze verschijnen.",follow:"Volg op Vinted"},
   en:{view:"View on Vinted",size:"size",soon:"Not listed yet"}
 };
 document.querySelectorAll("[data-i]").forEach(el => { T.en[el.dataset.i] ??= el.innerHTML; });
