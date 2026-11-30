@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jane Mur Knitwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a small knitwear label's evening lookbook
+   IDEA the dark wooden table the pieces are photographed on, lit by a lamp
+   PICTURE full-bleed strip of the real product photos, edge to edge
+   COLOUR espresso-dark wood ground (both themes), warm linen ink, mohair-pink accent
+   TYPE Cormorant Garamond display + Jost text
+   LAYOUT laptop: name left, intro and button right, photo strip under; phone: stacked, strip swipes */
+:root{color-scheme:dark;--bg:#1b1613;--surf:#241d19;--ink:#f2e9e1;--soft:#b8a99d;--line:#3a3029;--pink:#f1c3d1;--pink-ink:#2a1820}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(64px,11vw,148px);font-weight:500;letter-spacing:-.025em}
+h2{font-size:clamp(38px,5vw,56px)}
+h3{font-size:22px;font-weight:600;line-height:1.15}
+p{margin:0}
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.mark{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;text-decoration:none;margin-right:auto}
+.nav a.l{text-decoration:none;color:var(--soft);padding:10px 0;font-size:15px}
+.nav a.l:hover{color:var(--ink)}
+.lang{display:flex;gap:2px}
+.lang button{font:500 14px Jost,sans-serif;border:0;background:none;color:var(--soft);padding:8px 8px;min-height:40px;cursor:pointer;border-bottom:1px solid transparent}
+.lang button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--pink)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:14px 28px;border-radius:999px;background:var(--pink);color:var(--pink-ink);font-weight:500;text-decoration:none;white-space:nowrap;transition:background .2s}
+.btn:hover{background:#f7d6e0}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);min-height:42px;padding:8px 18px;font-size:15px}
+.btn.ghost:hover{border-color:var(--pink);background:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.hero{padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.kicker{color:var(--pink);font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;margin-bottom:6px}
+.lead{font-size:18px;color:var(--soft);max-width:30em}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.meta{color:var(--soft);font-size:15px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:clamp(36px,5vw,64px)}
+.strip a{display:block;overflow:hidden;aspect-ratio:3/4;background:var(--surf)}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.strip a:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:no-preference){.strip a{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.strip a:nth-child(2){animation-delay:.08s}.strip a:nth-child(3){animation-delay:.16s}.strip a:nth-child(4){animation-delay:.24s}.strip a:nth-child(5){animation-delay:.32s}.strip a:nth-child(6){animation-delay:.4s}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:36px}
+.sec-head p{color:var(--soft);max-width:32em;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 18px}
+.chip{font:400 16px Jost,sans-serif;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid transparent;background:none;color:var(--soft);cursor:pointer}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:44px 24px}
+.card a{text-decoration:none;display:block}
+.feat{grid-column:span 2}
+.feat .ph{aspect-ratio:1}
+@media(min-width:901px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.feat{grid-row:span 2}.feat a{display:flex;flex-direction:column;height:100%}.feat .ph{flex:1;aspect-ratio:auto}.feat h3{font-size:28px}.feat .price{font-size:28px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ph{aspect-ratio:3/4;overflow:hidden;background:var(--surf);border-radius:2px}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.card a:hover .ph img{transform:scale(1.04)}
+.info{padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
+.info h3{grid-column:1}
+.price{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;white-space:nowrap;color:var(--pink)}
+.sub{color:var(--soft);font-size:14px;grid-column:1/-1}
+.go{grid-column:1/-1;font-size:14px;color:var(--ink);margin-top:6px;opacity:.7;transition:opacity .2s}
+.card a:hover .go{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.note{color:var(--soft);font-size:14px;margin-top:40px}
+.new{background:var(--surf)}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.soon{font-size:13px;color:var(--pink);border:1px solid color-mix(in srgb,var(--pink) 45%,transparent);border-radius:999px;padding:2px 10px;white-space:nowrap}
+@media(max-width:900px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.close-up{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.close-up figure{margin:0;position:relative;aspect-ratio:1;overflow:hidden}
+.close-up img{width:100%;height:100%;object-fit:cover}
+.close-up figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(20,15,12,.78));color:#f2e9e1;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-weight:600}
+@media(max-width:760px){.close-up{grid-template-columns:repeat(2,minmax(0,1fr))}.close-up figcaption{font-size:17px;padding:28px 10px 10px}}
+.about{background:var(--surf)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 72px;align-items:center}
+.about figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.about figure img{width:100%;height:100%;object-fit:cover}
+.about p{margin-top:18px;font-size:17px;color:var(--soft);max-width:32em}
+.yarns{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.yarns li{border-top:1px solid var(--line);padding:14px 0}
+.yarns b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600}
+.yarns span{color:var(--soft);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin-top:40px}
+.step{border-top:1px solid var(--line);padding-top:20px}
+.step .n{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1;color:var(--pink);display:block;margin-bottom:12px}
+.step h3{margin-bottom:8px}
+.step p{color:var(--soft)}
+.close{text-align:left;border-top:1px solid var(--line)}
+.close .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding-block:28px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer a{color:var(--ink)}
+@media(max-width:860px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.about figure{aspect-ratio:4/3}}
+@media(max-width:760px){.strip{grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;padding-left:max(5vw,16px);scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip a{scroll-snap-align:start}}
+@media(max-width:600px){.nav a.l{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}h3{font-size:18px}.price{font-size:19px}.info{grid-template-columns:minmax(0,1fr)}.go{display:none}.yarns{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">Jane Mur</a>
+    <a class="l" href="#collection" data-i="nCol">Collection</a>
+    <a class="l" href="#about" data-i="nAbout">About</a>
+    <a class="l" href="#buy" data-i="nBuy">How to buy</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-nl" type="button" aria-pressed="false">NL</button>
+    </div>
+    <a class="btn ghost vinted" href="#" target="_blank" rel="noopener">Vinted</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker" data-i="kick">Handmade knitwear</p>
+        <h1>Jane Mur</h1>
+      </div>
+      <div>
+        <p class="lead" data-i="lead">Scarves, hats and small things knitted by hand from mohair, alpaca and soft wool. Made one at a time in the Netherlands.</p>
+        <div class="act">
+          <a class="btn vinted" href="#" target="_blank" rel="noopener"><span data-i="shop">Shop on Vinted</span> →</a>
+          <span class="meta" data-i="rev">69 reviews · luxmixloop</span>
+        </div>
+      </div>
+    </div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="band" id="collection">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i="colT">The collection</h2>
+          <p data-i="colS">Every piece is a one-off. Choose one to see more photos, size and details on Vinted.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filter">
+          <button class="chip" id="f-all" data-f="all" type="button" aria-pressed="true" data-i="fAll">All</button>
+          <button class="chip" id="f-scarf" data-f="scarf" type="button" aria-pressed="false" data-i="fScarf">Scarves</button>
+          <button class="chip" id="f-hat" data-f="hat" type="button" aria-pressed="false" data-i="fHat">Hats</button>
+          <button class="chip" id="f-more" data-f="more" type="button" aria-pressed="false" data-i="fMore">Bags &amp; slippers</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note" data-i="note">Prices as listed on Vinted on 30 November 2026. Vinted adds its buyer-protection fee at checkout.</p>
+    </div>
+  </section>
+
+  <section class="band new" id="new">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i="newT">Coming soon</h2>
+          <p data-i="newS">Fresh off the needles and not listed yet. Follow luxmixloop on Vinted to see them first.</p>
+        </div>
+        <a class="btn ghost vinted" href="#" target="_blank" rel="noopener"><span data-i="follow">Follow on Vinted</span> →</a>
+      </div>
+      <div class="grid three" id="newgrid"></div>
+    </div>
+  </section>
+
+  <section class="close-up" aria-label="Up close">
+    <figure><img src="img/t-pink.jpg" alt="" loading="lazy"><figcaption data-i="c1">Mohair, soft pink</figcaption></figure>
+    <figure><img src="img/t-orange.jpg" alt="" loading="lazy"><figcaption data-i="c2">Alpaca, orange</figcaption></figure>
+    <figure><img src="img/t-turquoise.jpg" alt="" loading="lazy"><figcaption data-i="c3">Alpaca, light turquoise</figcaption></figure>
+    <figure><img src="img/t-blue.jpg" alt="" loading="lazy"><figcaption data-i="c4">Alpaca, royal blue</figcaption></figure>
+  </section>
+
+  <section class="band about" id="about">
+    <div class="wrap">
+      <figure><img src="img/p-pink-roll.jpg" alt="Pink mohair scarf rolled into a spiral" loading="lazy"></figure>
+      <div>
+        <h2 data-i="abT">Soft yarn, knitted slowly</h2>
+        <p data-i="abP1">Jane Mur is a small home studio. Each piece is knitted from fibres chosen for how they feel against the skin: airy mohair, silky alpaca, fluffy mink wool and fine cashmere blends.</p>
+        <p data-i="abP2">Pieces are made in small runs or just once, so colours change with the seasons. When something sells, it is usually gone for good.</p>
+        <ul class="yarns">
+          <li><b>Mohair</b><span data-i="y1">Light, with a soft halo</span></li>
+          <li><b>Alpaca</b><span data-i="y2">Silky and warm</span></li>
+          <li><b data-i="y3t">Mink wool</b><span data-i="y3">Fluffy, soft as fur</span></li>
+          <li><b data-i="y4t">Cashmere blend</b><span data-i="y4">Fine and gentle</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="buy">
+    <div class="wrap">
+      <h2 data-i="buyT">How to buy</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3 data-i="s1t">Choose a piece</h3><p data-i="s1">Tap any item above. It opens the listing in the luxmixloop shop on Vinted.</p></div>
+        <div class="step"><span class="n">2</span><h3 data-i="s2t">Buy or ask on Vinted</h3><p data-i="s2">Pay safely with Vinted buyer protection, or send a message about size or colour.</p></div>
+        <div class="step"><span class="n">3</span><h3 data-i="s3t">Delivered to you</h3><p data-i="s3">Your parcel leaves from the Netherlands with the carrier you choose at checkout.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band close">
+    <div class="wrap">
+      <h2 data-i="ctaT">Find something warm</h2>
+      <a class="btn vinted" href="#" target="_blank" rel="noopener"><span data-i="open">Open the shop on Vinted</span> →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>© 2026 Jane Mur · <span data-i="hand">handmade knitwear</span></span>
+    <span><span data-i="contact">Questions? Message us on Vinted:</span> <a class="vinted" href="#" target="_blank" rel="noopener">luxmixloop</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const SHOP = "https://www.vinted.nl/member/193043028";
+const ITEM = id => "https://www.vinted.nl/items/" + id;
+const IMG = id => byId[id]?.img || "img/jm-" + id + ".webp";
+const items = [
+  {id:"11016313483",cat:"scarf",en:"Soft pink mohair scarf",nl:"Zachtroze mohair sjaal",mat:"Mohair",price:"14.90",img:"img/p-pink-bow.jpg"},
+  {id:"10616780028",cat:"hat",en:"Striped mink wool beanie",nl:"Gestreepte muts van nertswol",mat:"Mink wool",matNl:"Nertswol",size:"S",price:"10.90"},
+  {id:"11016231155",cat:"scarf",en:"Royal blue alpaca mini scarf",nl:"Koningsblauwe alpaca minisjaal",mat:"Alpaca",price:"14.90",img:"img/p-blue.jpg"},
+  {id:"10762899670",cat:"hat",en:"Lavender fluffy hat",nl:"Lavendel pluizige muts",mat:"Super soft knit",matNl:"Superzacht breiwerk",size:"XS",price:"19.50"},
+  {id:"11016338730",cat:"scarf",en:"Orange alpaca mini scarf",nl:"Oranje alpaca minisjaal",mat:"Alpaca",price:"17.90",img:"img/p-orange.jpg"},
+  {id:"11016260427",cat:"scarf",en:"Light turquoise alpaca mini scarf",nl:"Lichtturquoise alpaca minisjaal",mat:"Alpaca",price:"14.90",img:"img/p-turquoise.jpg"},
+  {id:"11016283620",cat:"scarf",en:"Soft pink mohair mini scarf",nl:"Zachtroze mohair minisjaal",mat:"Mohair",price:"14.90",img:"img/p-pink-mini.jpg"},
+  {id:"8884236487",cat:"scarf",en:"Pastel melange little scarf",nl:"Pastel gemêleerd sjaaltje",mat:"Hand-knitted",matNl:"Handgebreid",price:"3.00"},
+  {id:"8523966252",cat:"more",en:"Small knitted bag",nl:"Klein gebreid tasje",mat:"Hand-knitted, navy",matNl:"Handgebreid, marineblauw",price:"23.00"},
+  {id:"10610318238",cat:"scarf",en:"Light brown knitted scarf",nl:"Lichtbruine gebreide sjaal",mat:"Wool blend",matNl:"Wolmix",price:"7.90"},
+  {id:"8363371921",cat:"scarf",en:"Petite knit Sophie scarf",nl:"Kleine gebreide Sophie-sjaal",mat:"Cashmere",matNl:"Kasjmier",price:"5.00"},
+  {id:"11016424072",cat:"scarf",en:"Cream mini scarf",nl:"Crèmekleurige minisjaal",mat:"Hand-knitted",matNl:"Handgebreid",price:"5.00"},
+  {id:"8466705856",cat:"more",en:"Knitted home slippers",nl:"Gebreide huissloffen",mat:"Hand-knitted, teal",matNl:"Handgebreid, petrol",size:"34–36",price:"5.99"}
+];
+const fresh = [
+  {img:"img/n-blue.jpg",en:"Sky blue mini scarf",nl:"Hemelsblauwe minisjaal",mat:"Fluffy yarn",matNl:"Pluizig garen"},
+  {img:"img/n-raspberry.jpg",en:"Raspberry garter-stitch scarf",nl:"Framboosroze sjaal in ribbelsteek",mat:"Garter stitch",matNl:"Ribbelsteek"},
+  {img:"img/n-coral.jpg",en:"Coral red mini scarf",nl:"Koraalrode minisjaal",mat:"Garter stitch",matNl:"Ribbelsteek"},
+  {img:"img/n-red.jpg",en:"Deep red fluffy scarf",nl:"Dieprode pluizige sjaal",mat:"Fluffy yarn",matNl:"Pluizig garen"},
+  {img:"img/n-plum.jpg",en:"Plum fluffy scarf",nl:"Pruimkleurige pluizige sjaal",mat:"Fluffy yarn",matNl:"Pluizig garen"},
+  {img:"img/n-bonnet.jpg",en:"Pink knitted bonnet",nl:"Roze gebreide capuchon",mat:"Hand-knitted, with ties",matNl:"Handgebreid, met strikbanden"}
+];
+const stripIds = ["11016313483","10616780028","11016231155","11016338730","11016260427","8884236487"];
+const T = {
+  nl:{nCol:"Collectie",nAbout:"Over ons",nBuy:"Zo koop je",kick:"Handgemaakt breiwerk",lead:"Sjaals, mutsen en kleine dingen, met de hand gebreid van mohair, alpaca en zachte wol. Eén voor één gemaakt in Nederland.",shop:"Shop op Vinted",rev:"69 reviews · luxmixloop",colT:"De collectie",colS:"Elk stuk is uniek. Kies er een voor meer foto's, maat en details op Vinted.",fAll:"Alles",fScarf:"Sjaals",fHat:"Mutsen",fMore:"Tassen &amp; sloffen",note:"Prijzen zoals vermeld op Vinted op 30 november 2026. Vinted rekent bij het afrekenen een vergoeding voor kopersbescherming.",abT:"Zacht garen, rustig gebreid",abP1:"Jane Mur is een klein thuisatelier. Elk stuk wordt gebreid van vezels die fijn voelen op de huid: luchtig mohair, zijdezachte alpaca, pluizige nertswol en fijne kasjmiermix.",abP2:"De stukken worden in kleine series of maar één keer gemaakt, dus de kleuren wisselen met de seizoenen. Wat verkocht is, komt meestal niet terug.",y1:"Licht, met een zachte glans",y2:"Zijdezacht en warm",y3t:"Nertswol",y3:"Pluizig, zacht als bont",y4t:"Kasjmiermix",y4:"Fijn en zacht",buyT:"Zo koop je",s1t:"Kies een stuk",s1:"Tik op een item hierboven. De advertentie opent in de luxmixloop-shop op Vinted.",s2t:"Koop of vraag via Vinted",s2:"Betaal veilig met Vinted-kopersbescherming, of stuur een bericht over maat of kleur.",s3t:"Bij je thuisbezorgd",s3:"Je pakket vertrekt vanuit Nederland met de vervoerder die je bij het afrekenen kiest.",c1:"Mohair, zachtroze",c2:"Alpaca, oranje",c3:"Alpaca, lichtturquoise",c4:"Alpaca, koningsblauw",ctaT:"Vind iets warms",open:"Open de shop op Vinted",hand:"handgebreide mode",contact:"Vragen? Stuur ons een bericht op Vinted:",view:"Bekijk op Vinted",size:"maat",soon:"Binnenkort",newT:"Binnenkort",newS:"Net van de naalden en nog niet te koop. Volg luxmixloop op Vinted om ze als eerste te zien.",follow:"Volg op Vinted"},
+  en:{view:"View on Vinted",size:"size",soon:"Soon"}
+};
+document.querySelectorAll("[data-i]").forEach(el => { T.en[el.dataset.i] ??= el.innerHTML; });
+
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const byId = Object.fromEntries(items.map(it => [it.id, it]));
+let lang = "en", filter = "all";
+try { const s = localStorage.getItem("jm-lang"); if (s === "nl" || s === "en") lang = s; } catch (e) {}
+
+function render() {
+  const t = k => T[lang][k] ?? T.en[k];
+  const nm = it => lang === "nl" ? it.nl : it.en;
+  document.getElementById("strip").innerHTML = stripIds.map(id => {
+    const it = byId[id];
+    return `<a href="${ITEM(id)}" target="_blank" rel="noopener"><img src="${IMG(id)}" alt="${esc(nm(it))}"></a>`;
+  }).join("");
+  document.getElementById("newgrid").innerHTML = fresh.map(it => {
+    const mat = lang === "nl" ? it.matNl : it.mat;
+    return `<article class="card"><a href="${SHOP}" target="_blank" rel="noopener">
+      <div class="ph"><img src="${esc(it.img)}" alt="${esc(nm(it))}" loading="lazy"></div>
+      <div class="info"><h3>${esc(nm(it))}</h3><span class="soon">${esc(t("soon"))}</span>
+      <span class="sub">${esc(mat)}</span></div></a></article>`;
+  }).join("");
+  const list = items.filter(it => filter === "all" || it.cat === filter);
+  document.getElementById("grid").innerHTML = list.map((it, i) => {
+    const mat = lang === "nl" && it.matNl ? it.matNl : it.mat;
+    return `<article class="card${i === 0 && list.length >= 5 ? " feat" : ""}"><a href="${ITEM(it.id)}" target="_blank" rel="noopener">
+      <div class="ph"><img src="${IMG(it.id)}" alt="${esc(nm(it))}" loading="lazy"></div>
+      <div class="info"><h3>${esc(nm(it))}</h3><span class="price">€${esc(it.price)}</span>
+      <span class="sub">${esc(mat)}${it.size ? " · " + esc(t("size")) + " " + esc(it.size) : ""}</span>
+      <span class="go">${esc(t("view"))} →</span></div></a></article>`;
+  }).join("");
+}
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = T[l][el.dataset.i] ?? T.en[el.dataset.i]; if (v != null) el.innerHTML = v; });
+  document.getElementById("lang-en").setAttribute("aria-pressed", l === "en");
+  document.getElementById("lang-nl").setAttribute("aria-pressed", l === "nl");
+  try { localStorage.setItem("jm-lang", l); } catch (e) {}
+  render();
+}
+
+document.querySelectorAll("a.vinted").forEach(a => a.href = SHOP);
+document.getElementById("lang-en").addEventListener("click", () => setLang("en"));
+document.getElementById("lang-nl").addEventListener("click", () => setLang("nl"));
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+setLang(lang);
+}
+</script>
+</body>
+</html>
